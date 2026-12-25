@@ -1,0 +1,25 @@
+# Local PostgreSQL for development and integration tests.
+# Mapped to host port 5433 so it never clashes with another project's
+# Postgres on the default 5432.
+services:
+  postgres:
+    image: postgres:17
+    container_name: daybook-postgres
+    environment:
+      POSTGRES_USER: daybook
+      POSTGRES_PASSWORD: daybook # local development only, never a real secret
+      POSTGRES_DB: daybook
+    ports:
+      - '5433:5432'
+    volumes:
+      - daybook-pgdata:/var/lib/postgresql/data
+      # Runs once, when the volume is first created: creates daybook_test.
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U daybook -d daybook']
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  daybook-pgdata:
