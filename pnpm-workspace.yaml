@@ -1,0 +1,10 @@
+packages:
+  - apps/*
+
+# pnpm blocks dependency install scripts unless they are listed here.
+# These packages only use their scripts to build optional native binaries,
+# which they also ship prebuilt, so their scripts are switched off.
+allowBuilds:
+  '@parcel/watcher': false
+  sharp: false
+  unrs-resolver: false
